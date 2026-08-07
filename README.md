@@ -59,8 +59,7 @@ O DuckDB processa o arquivo em **chunks** diretamente do disco (streaming), traz
 ## 🚀 Como executar
 
 ### Opção 1 — Google Colab (zero instalação)
-
-Clique no badge [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](#) acima.
+Clique no badge [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/) acima.
 
 ### Opção 2 — Localmente
 

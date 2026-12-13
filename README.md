@@ -5,7 +5,7 @@
 ### Processe gigabytes de dados com SQL puro — mesmo com 8 GB de RAM
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://python.org)
-[![DuckDB](https://img.shields.io/badge/DuckDB-1.2%2B-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org)
+[![DuckDB](https://img.shields.io/badge/DuckDB-1.4.4%2B-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org)
 [![Pandas](https://img.shields.io/badge/Pandas-1.5%2B-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org)
 [![License](https://img.shields.io/badge/Licença-MIT-green)](LICENSE)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alemiti7/duckdb-pandas-lab/blob/main/notebooks/lab_duckdb_pandas.ipynb)
@@ -109,14 +109,14 @@ duckdb-pandas-lab/
 ## ⚙️ Requisitos
 
 ```
-duckdb>=1.2.0
+duckdb>=1.4.4
 pandas>=1.5.0
 numpy>=1.23.0
 pyarrow>=14.0
 jupyter>=1.0.0
 ```
 
-> Notebooks executados com Python 3.13, DuckDB 2.0.1 e pandas 3.0.5 no Linux.
+> Notebooks executados com Python 3.13, DuckDB 2.0.1 e pandas 3.0.5 no Linux, e também com DuckDB 1.4.4 e pandas 3.1.2.
 
 ---
 

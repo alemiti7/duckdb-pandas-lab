@@ -1,0 +1,14 @@
+item;fornecedor;preco_unitario
+Papel A4 (resma);Fornecedor A;24,90
+Papel A4 (resma);Fornecedor B;26,50
+Papel A4 (resma);Fornecedor C;25,75
+Papel A4 (resma);Fornecedor D;41,00
+Caneta azul;Fornecedor A;1,10
+Caneta azul;Fornecedor B;1,25
+Caneta azul;Fornecedor C;1,18
+Toner;Fornecedor A;189,00
+Toner;Fornecedor B;205,90
+Toner;Fornecedor D;92,00
+Toner;Fornecedor C;198,50
+Grampeador;Fornecedor B;32,00
+Grampeador;Fornecedor C;35,40

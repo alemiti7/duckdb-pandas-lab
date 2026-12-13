@@ -1,4 +1,5 @@
-duckdb>=0.10.0
+duckdb>=1.4.4
 pandas>=1.5.0
 numpy>=1.23.0
+pyarrow>=14.0
 jupyter>=1.0.0

@@ -5,10 +5,10 @@
 ### Processe gigabytes de dados com SQL puro — mesmo com 8 GB de RAM
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://python.org)
-[![DuckDB](https://img.shields.io/badge/DuckDB-0.10%2B-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org)
+[![DuckDB](https://img.shields.io/badge/DuckDB-1.2%2B-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org)
 [![Pandas](https://img.shields.io/badge/Pandas-1.5%2B-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org)
 [![License](https://img.shields.io/badge/Licença-MIT-green)](LICENSE)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/seu-usuario/duckdb-pandas-lab/blob/main/notebooks/lab_duckdb_pandas.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alemiti7/duckdb-pandas-lab/blob/main/notebooks/lab_duckdb_pandas.ipynb)
 
 </div>
 
@@ -25,7 +25,10 @@ Este laboratório prático ensina a usar o **DuckDB** — um banco de dados anal
 | 3 | Integração com Pandas | Rodar SQL diretamente sobre DataFrames |
 | 4 | Processamento de arquivos grandes | Ler CSVs enormes sem estourar a RAM |
 | 5 | Desafio prático | Aplicar o conhecimento sozinho |
+| Extras | JOIN, janelas, `EXPLAIN ANALYZE`, CSV brasileiro | Ir além do básico |
 | 6 | Referência de comandos | Consulta rápida para o dia a dia |
+
+Há também o notebook [`pesquisa_de_precos.ipynb`](notebooks/pesquisa_de_precos.ipynb): resumo de cotações (menor, média, mediana, dispersão) com dados fictícios.
 
 ---
 
@@ -47,25 +50,25 @@ Solução com DuckDB:
 │      WHERE status = 'Ativo'                    │
 │      GROUP BY produto                          │
 │  """).df()                                     │
-│  # ✅ Streaming: usa ~256 MB de RAM            │
+│  # ✅ Lê em blocos, sem carregar o arquivo todo            │
 │  # ✅ Resultado: pouquíssimas linhas           │
 └────────────────────────────────────────────────┘
 ```
 
-O DuckDB processa o arquivo em **chunks** diretamente do disco (streaming), trazendo para a memória apenas o resultado final — que geralmente cabe em qualquer máquina.
+O DuckDB processa o arquivo em **blocos**, direto do disco. O consumo de memória depende da consulta; por padrão ele pode usar até cerca de 80% da RAM, e é possível limitar com `SET memory_limit='256MB'`.
 
 ---
 
 ## 🚀 Como executar
 
 ### Opção 1 — Google Colab (zero instalação)
-Clique no badge [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/) acima.
+Clique no badge "Open in Colab" no topo desta página. Se a versão do DuckDB no Colab for antiga, rode `!pip install -U duckdb`.
 
 ### Opção 2 — Localmente
 
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/duckdb-pandas-lab.git
+git clone https://github.com/alemiti7/duckdb-pandas-lab.git
 cd duckdb-pandas-lab
 
 # Instale as dependências
@@ -87,7 +90,14 @@ Abra o arquivo `.ipynb` diretamente no VS Code. Ele executa notebooks nativament
 duckdb-pandas-lab/
 │
 ├── 📓 notebooks/
-│   └── lab_duckdb_pandas.ipynb   # Notebook principal do laboratório
+│   ├── lab_duckdb_pandas.ipynb   # Notebook principal do laboratório
+│   └── pesquisa_de_precos.ipynb  # Aplicação: resumo de cotações
+│
+├── 📊 dados/
+│   └── cotacoes_exemplo.csv      # Dados fictícios
+│
+├── 🔧 scripts/
+│   └── benchmark.py              # Tempo e memória: DuckDB x pandas
 │
 ├── 📄 requirements.txt            # Dependências Python
 ├── 📄 .gitignore                  # Arquivos a ignorar (*.db, *.parquet, etc.)
@@ -99,25 +109,33 @@ duckdb-pandas-lab/
 ## ⚙️ Requisitos
 
 ```
-duckdb>=0.10.0
+duckdb>=1.2.0
 pandas>=1.5.0
 numpy>=1.23.0
+pyarrow>=14.0
+jupyter>=1.0.0
 ```
 
-> Testado com Python 3.9, 3.10, 3.11 e 3.12 no Windows, macOS e Linux.
+> Notebooks executados com Python 3.13, DuckDB 2.0.1 e pandas 3.0.5 no Linux.
 
 ---
 
-## 🏆 Benchmark Rápido
+## 🏆 Benchmark
 
-Resultado típico em uma máquina com 8 GB de RAM e SSD NVMe, processando **500.000 linhas**:
+Dados sintéticos, Linux com 2 núcleos, uma execução de cada. A memória é o pico do processo, incluindo as bibliotecas.
 
-| Ferramenta | Estratégia | Tempo | RAM Usada |
-|------------|-----------|-------|-----------|
-| Pandas | `read_csv()` completo | ~0.9s | ~80 MB |
-| **DuckDB** | **Streaming do CSV** | **~0.2s** | **~30 MB** |
+| Abordagem | 500 mil linhas (16 MB) | 10 milhões (329 MB) |
+|---|---|---|
+| DuckDB | 0,20 s / 172 MB | 1,41 s / 312 MB |
+| pandas padrão | 0,41 s / 232 MB | 6,40 s / 1.661 MB |
+| pandas com `engine="pyarrow"` | 0,14 s / 278 MB | 1,96 s / 2.021 MB |
 
-A vantagem do DuckDB aumenta drasticamente com arquivos maiores — para 50 milhões de linhas, o Pandas pode não conseguir carregar enquanto o DuckDB termina em segundos.
+Em arquivos pequenos o pandas com PyArrow pode ser mais rápido; nos grandes, o DuckDB usa bem menos memória.
+Para medir na sua máquina:
+
+```bash
+python scripts/benchmark.py 10000000
+```
 
 ---
 

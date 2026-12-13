@@ -139,6 +139,13 @@ python scripts/benchmark.py 10000000
 
 ---
 
+## 🗺️ Próximos passos
+
+- [ ] Ler cotações de planilha Excel no notebook de pesquisa de preços
+- [ ] Criar um notebook de conciliação entre extrato do SIAFEM e controle interno (dados fictícios)
+
+---
+
 ## 🤝 Contribuindo
 
 Contribuições são bem-vindas! Sinta-se livre para:

@@ -97,7 +97,7 @@ duckdb-pandas-lab/
 │   └── cotacoes_exemplo.csv      # Dados fictícios
 │
 ├── 🔧 scripts/
-│   └── benchmark.py              # Tempo e memória: DuckDB x pandas
+│   └── benchmark.py              # Tempo e memória: DuckDB x pandas, CSV x Parquet
 │
 ├── 📄 requirements.txt            # Dependências Python
 ├── 📄 .gitignore                  # Arquivos a ignorar (*.db, *.parquet, etc.)
@@ -122,15 +122,19 @@ jupyter>=1.0.0
 
 ## 🏆 Benchmark
 
-Dados sintéticos, Linux com 2 núcleos, uma execução de cada. A memória é o pico do processo, incluindo as bibliotecas.
+Dados sintéticos, Linux com 2 núcleos, uma execução de cada. A memória é o pico do processo, incluindo as bibliotecas. O mesmo dado foi lido em CSV e em Parquet.
 
-| Abordagem | 500 mil linhas (16 MB) | 10 milhões (329 MB) |
+| Abordagem | 2 milhões de linhas | 10 milhões de linhas |
 |---|---|---|
-| DuckDB | 0,20 s / 172 MB | 1,41 s / 312 MB |
-| pandas padrão | 0,41 s / 232 MB | 6,40 s / 1.661 MB |
-| pandas com `engine="pyarrow"` | 0,14 s / 278 MB | 1,96 s / 2.021 MB |
+| Tamanho do arquivo | CSV 65,8 MB · Parquet 3,9 MB | CSV 329,1 MB · Parquet 19,6 MB |
+| DuckDB (CSV) | 0,34 s / 293 MB | 1,15 s / 627 MB |
+| pandas padrão (CSV) | 1,13 s / 531 MB | 5,44 s / 1.696 MB |
+| pandas com `engine="pyarrow"` (CSV) | 0,37 s / 644 MB | 1,79 s / 2.094 MB |
+| **DuckDB (Parquet)** | **0,06 s** / 293 MB | **0,13 s** / 627 MB |
+| pandas (Parquet, 5 colunas) | 0,29 s / 655 MB | 1,34 s / 2.206 MB |
 
-Em arquivos pequenos o pandas com PyArrow pode ser mais rápido; nos grandes, o DuckDB usa bem menos memória.
+O Parquet ficou cerca de 17 vezes menor que o CSV e, com DuckDB, a consulta foi de 5 a 9 vezes mais rápida.
+O pico de memória do DuckDB não muda entre CSV e Parquet nesta medição; o ganho do Parquet aqui é de tamanho e de tempo.
 Para medir na sua máquina:
 
 ```bash

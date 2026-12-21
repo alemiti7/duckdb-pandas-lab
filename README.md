@@ -29,6 +29,7 @@ Este laboratório prático ensina a usar o **DuckDB** — um banco de dados anal
 | 6 | Referência de comandos | Consulta rápida para o dia a dia |
 
 Há também o notebook [`pesquisa_de_precos.ipynb`](notebooks/pesquisa_de_precos.ipynb): resumo de cotações (menor, média, mediana, dispersão) com dados fictícios.
+E o notebook [`conciliacao_siafem.ipynb`](notebooks/conciliacao_siafem.ipynb): conciliação de um extrato tipo SIAFEM com um controle interno (divergência de valor, OB em duplicidade, virada de mês), com dados fictícios e uso de Parquet.
 
 ---
 
@@ -91,13 +92,17 @@ duckdb-pandas-lab/
 │
 ├── 📓 notebooks/
 │   ├── lab_duckdb_pandas.ipynb   # Notebook principal do laboratório
-│   └── pesquisa_de_precos.ipynb  # Aplicação: resumo de cotações
+│   ├── pesquisa_de_precos.ipynb  # Aplicação: resumo de cotações
+│   └── conciliacao_siafem.ipynb  # Aplicação: conciliação (dados fictícios)
 │
 ├── 📊 dados/
-│   └── cotacoes_exemplo.csv      # Dados fictícios
+│   ├── cotacoes_exemplo.csv      # Dados fictícios
+│   ├── siafem_exemplo.csv        # Extrato fictício (conciliação)
+│   └── controle_exemplo.csv      # Controle interno fictício (conciliação)
 │
 ├── 🔧 scripts/
-│   └── benchmark.py              # Tempo e memória: DuckDB x pandas, CSV x Parquet
+│   ├── benchmark.py              # Tempo e memória: DuckDB x pandas, CSV x Parquet
+│   └── gerar_dados_conciliacao.py # Gera os CSVs fictícios da conciliação
 │
 ├── 📄 requirements.txt            # Dependências Python
 ├── 📄 .gitignore                  # Arquivos a ignorar (*.db, *.parquet, etc.)
@@ -146,7 +151,7 @@ python scripts/benchmark.py 10000000
 ## 🗺️ Próximos passos
 
 - [ ] Ler cotações de planilha Excel no notebook de pesquisa de preços
-- [ ] Criar um notebook de conciliação entre extrato do SIAFEM e controle interno (dados fictícios)
+- [x] Criar um notebook de conciliação entre extrato do SIAFEM e controle interno (dados fictícios)
 
 ---
 
